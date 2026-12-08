@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">MAKE.FUN · TOKEN-RADAR-01 · SNAPSHOT <span id="asof">—</span></p>
+    <h1>Token Radar</h1>
+    <p class="lede">Which pre-token protocol is worth farming next — and what to do about it. Every protocol below records no token yet, ranked by what its launch would be worth if its record stayed as it is. The value is this entry's own claim, never make.fun's, and never a prediction of whether or when a token is issued.</p>
+    <dl class="stats" id="stats"></dl>
+    <p class="agree" id="agree">Checking the board against its own model…</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-label="Top ten">
+    <h2>Top 10 by implied value</h2>
+    <ol class="top10" id="top10"></ol>
+  </section>
+
+  <section aria-label="Board" id="board">
+    <h2>The board</h2>
+    <form class="filters" id="filters" action="#board">
+      <label>Search <input id="q" type="search" placeholder="name or slug…" autocomplete="off"></label>
+      <label>Category <select id="cat"><option value="">All categories</option></select></label>
+      <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+      <label>Lane <select id="lane">
+        <option value="">All lanes</option>
+        <option value="watchlist">Watchlist</option>
+        <option value="early">Early · ≥ $50M TVL</option>
+        <option value="below-floor">Below floor</option>
+        <option value="excluded">Watch-only</option>
+        <option value="trading">Already trading</option>
+      </select></label>
+      <label>Sort <select id="sort">
+        <option value="implied">Implied value ↓</option>
+        <option value="tvl">TVL ↓</option>
+        <option value="growth">7-day growth ↓</option>
+        <option value="age">Age ↓</option>
+        <option value="name">Name A–Z</option>
+      </select></label>
+      <label class="check"><input id="watchonly" type="checkbox"> Watchlist only</label>
+    </form>
+    <p class="count" id="count"></p>
+    <div class="tablewrap">
+      <table id="board">
+        <thead><tr>
+          <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+          <th class="num">Implied value</th><th></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="hint">Click any row for its detail view: the model breakdown and the farm plan.</p>
+  </section>
+
+  <section aria-label="Live tokens">
+    <h2>Already trading — the market's own numbers</h2>
+    <p class="lede">These protocols already record a token, so they carry no launch value here. Their market caps are the market's own figures, shown so the board's pre-token ranks are never read against a token that already trades.</p>
+    <div class="tablewrap">
+      <table id="live">
+        <thead><tr><th>Protocol</th><th>Category</th><th>Chains</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">7d</th></tr></thead>
+        <tbody id="liverows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-label="How the value is worked out" id="method">
+    <h2>How the value is worked out</h2>
+    <div id="methodbody"></div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="Protocol detail" hidden>
+  <button class="close" id="drawerclose" type="button">Close ×</button>
+  <div id="detail"></div>
+</aside>
+
+<footer class="wrap">
+  <p>Source: DefiLlama protocols list, fetched once and frozen for this competition — see the snapshot line in the header. “Records no token” means the snapshot's record carries no token for the protocol, not that it has none. Implied values are the entry's own model claim. Built with Node 22, standard library only; the page runs with no network.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
