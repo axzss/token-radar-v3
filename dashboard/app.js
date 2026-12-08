@@ -210,7 +210,7 @@
       (r.mcap_usd ? '<dt>Market cap (already trading)</dt><dd>' + moneyFull(r.mcap_usd) + '</dd>' : '') +
       '</dl>' +
       '<p class="meta">Recomputed here as ' + moneyFull(impliedOf(r)) + ' from the figures above — the drawer and the board run the same function, <code>impliedOf</code>.</p>' +
-      '<h3>Farm plan — 7 steps</h3><ol class="steps">' + steps + '</ol>' +
+      '<h3>Farm plan — ' + (r.farm_steps || []).length + ' steps</h3><ol class="steps">' + steps + '</ol>' +
       '<p class="meta">This protocol records no token in the snapshot. That is the record, not proof: it may still have a token the record does not carry.</p>';
     $('drawer').hidden = false;
     if (location.hash.indexOf('#detail=') !== 0) history.replaceState(null, '', '#detail=' + encodeURIComponent(slug));
